@@ -1,0 +1,6 @@
+<stops>
+  <line name="Luas Green Line">
+    <stop abrev="STS" isParkRide="0" isCycleRide="0" lat="53.3390" long="-6.2610" pronunciation="St Stephens Green">St. Stephen's Green</stop>
+    <stop abrev="BRI" isParkRide="1" isCycleRide="0" lat="53.2420" long="-6.1420" pronunciation="Brides Glen">Brides Glen</stop>
+  </line>
+</stops>

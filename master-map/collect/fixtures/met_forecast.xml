@@ -1,0 +1,16 @@
+<weatherdata>
+  <product class="pointData">
+    <time datatype="forecast" from="2026-12-02T12:00:00Z" to="2026-12-02T12:00:00Z">
+      <location altitude="10" latitude="52.2500" longitude="-7.1100">
+        <temperature id="TTT" unit="celsius" value="3.1"/>
+        <windSpeed id="ff" mps="2.4" beaufort="2" name="Light breeze"/>
+      </location>
+    </time>
+    <time datatype="forecast" from="2026-12-02T12:00:00Z" to="2026-12-02T13:00:00Z">
+      <location altitude="10" latitude="52.2500" longitude="-7.1100">
+        <precipitation unit="mm" value="0.4" minvalue="0.1" maxvalue="0.9"/>
+        <symbol id="LightRain" number="9"/>
+      </location>
+    </time>
+  </product>
+</weatherdata>

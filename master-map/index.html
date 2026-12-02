@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>places.ie — Master Map of Ireland</title>
+<meta name="description" content="Fourteen Irish open-data sources on one map of the whole island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#map">Skip to the map</a>
+<div class="app">
+  <aside id="panel" class="panel" aria-label="Map layers and search">
+    <button id="sheet-handle" class="handle" type="button" aria-expanded="false" aria-controls="panel-body">
+      <span class="handle-bar" aria-hidden="true"></span>
+      <span class="handle-label">Layers and search</span>
+    </button>
+    <div id="panel-body" class="panel-body">
+      <header class="head">
+        <h1>places.ie <span class="dash">—</span> Master Map of Ireland</h1>
+        <p class="lede">Fourteen open-data sources on one map of the whole island, all 32 counties.</p>
+      </header>
+
+      <div class="tools">
+        <label class="search" for="search">
+          <span class="sr-only">Search names on switched-on layers</span>
+          <input id="search" type="search" placeholder="Search names on switched-on layers" autocomplete="off" aria-controls="results" aria-expanded="false">
+        </label>
+        <ul id="results" class="results" role="listbox" aria-label="Search results" hidden></ul>
+
+        <div class="chips" role="group" aria-label="Zoom to a province and filter directory points">
+          <button type="button" class="chip" data-province="Munster" aria-pressed="false">Munster</button>
+          <button type="button" class="chip" data-province="Leinster" aria-pressed="false">Leinster</button>
+          <button type="button" class="chip" data-province="Connacht" aria-pressed="false">Connacht</button>
+          <button type="button" class="chip" data-province="Ulster" aria-pressed="false">Ulster</button>
+        </div>
+        <button id="alloff" type="button" class="btn-quiet">All off</button>
+      </div>
+
+      <p id="load-error" class="error" role="alert" hidden></p>
+      <div id="groups"></div>
+
+      <footer class="foot">
+        <h2>Sources and licences</h2>
+        <ul id="attrib" class="attrib"></ul>
+        <p class="refresh">Data refreshed automatically from public open data. Observations may change.</p>
+        <p class="refresh">Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+      </footer>
+    </div>
+  </aside>
+  <main id="map" class="map" tabindex="-1" aria-label="Map of Ireland"></main>
+</div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

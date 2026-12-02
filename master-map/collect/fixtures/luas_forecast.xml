@@ -1,0 +1,5 @@
+<stopInfo created="2026-12-02T12:00:00" stop="St. Stephen's Green" stopAbv="STS">
+  <message>Green Line services operating normally</message>
+  <direction name="Inbound"><tram dueMins="DUE" destination="Broombridge" /><tram dueMins="6" destination="Broombridge" /></direction>
+  <direction name="Outbound"><tram dueMins="3" destination="Brides Glen" /></direction>
+</stopInfo>

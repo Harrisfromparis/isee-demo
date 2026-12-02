@@ -1,0 +1,4 @@
+<carparks>
+  <carpark name="Setanta" spaces="120" capacity="400" />
+  <carpark name="Unknown Place Car Park" spaces="5" capacity="50" />
+</carparks>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfObjTrainPositions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://api.irishrail.ie/realtime/">
+  <objTrainPositions>
+    <TrainStatus>N</TrainStatus>
+    <TrainLatitude>53.2043</TrainLatitude>
+    <TrainLongitude>-6.10046</TrainLongitude>
+    <TrainCode>E848</TrainCode>
+    <TrainDate>02 Dec 2026</TrainDate>
+    <PublicMessage>Bray to Malahide, expected departure 22:39</PublicMessage>
+    <Direction>Northbound</Direction>
+  </objTrainPositions>
+  <objTrainPositions>
+    <TrainStatus>N</TrainStatus>
+    <TrainLatitude>0</TrainLatitude>
+    <TrainLongitude>0</TrainLongitude>
+    <TrainCode>X000</TrainCode>
+    <TrainDate>02 Dec 2026</TrainDate>
+    <PublicMessage>Not yet running</PublicMessage>
+    <Direction>To Cork</Direction>
+  </objTrainPositions>
+</ArrayOfObjTrainPositions>

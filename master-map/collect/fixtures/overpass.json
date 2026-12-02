@@ -1,0 +1,5 @@
+{"elements":[
+ {"type":"node","id":1,"lat":53.3497,"lon":-6.2603,"tags":{"amenity":"post_office","name":"General Post Office","addr:street":"O'Connell Street","addr:city":"Dublin","addr:postcode":"D01 F5P2","website":"https://www.anpost.com","wheelchair":"yes"}},
+ {"type":"way","id":2,"center":{"lat":51.8993,"lon":-8.4698},"tags":{"amenity":"theatre","name":"Cork Opera House","addr:county":"Cork"}},
+ {"type":"node","id":3,"lat":52.0,"lon":-8.0,"tags":{"amenity":"pharmacy"}}
+]}

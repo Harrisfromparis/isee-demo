@@ -1,0 +1,4 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon
+8220DB000002,2,"Parnell Square, Dublin",53.3526,-6.2640
+8460B6213001,,Waterford Bus Station,52.2605,-7.1043
+bad1,,No coords,,
