@@ -40,12 +40,15 @@ def make_card(path, title, labels, lines, caption, index, hero=False):
                 d.rounded_rectangle((x+30,255+offset,x+81,262+offset),radius=3,fill=INK)
         else:
             d.line([(x+32,279),(x+50,294),(x+80,258)],fill=INK,width=8)
-        d.text((x+29,326), label,font=font(29,True),fill=INK)
+        label_font = font(29, True)
+        if d.textlength(label, font=label_font) > 310:
+            label_font = font(24, True)
+        d.text((x+29,326), label,font=label_font,fill=INK)
         style = font(26)
         d.multiline_text((x+29,383),wrap(d,line,style,308),font=style,fill=INK,spacing=10)
     d.rounded_rectangle((64,589,1216,691),radius=17,fill=INK)
     style = font(23)
-    d.multiline_text((87,608),wrap(d,caption,style,1100),font=style,fill="white",spacing=8)
+    d.multiline_text((87,600),wrap(d,caption,style,1100),font=style,fill="white",spacing=8)
     im.save(path)
 
 def clip(directory, number, title, labels, lines, caption, seconds):
@@ -77,8 +80,8 @@ def render(slug, product, role, original, lines):
     schools = clip(folder,3,"From one lesson to whole-school planning",["NCCA","NCSE","School self-evaluation"],
                    ["Start from the curriculum learning outcome.","Plan for access, participation and support.","Share approaches and review learner feedback."],
                    "Use the NCCA learning outcome as your starting point. Share inclusive approaches across departments and review student feedback together, in line with NCSE guidance and school self-evaluation.",18)
-    outro = clip(folder,4,product,["PLAN","OFFER CHOICE","REVIEW"],
-                 ["Set one clear goal.","Give learners ways to take part.","Ask what helped."],
+    outro = clip(folder,4,product,["PLAN","OFFER CHOICE","EXPLORE"],
+                 ["Set one clear goal.","Give learners ways to take part.","autismandme.ie"],
                  "Plan one goal. Offer meaningful choices. Visit Autism and Me.",6)
     output = f"{slug}-inclusive-demo.mp4"
     inputs = [intro,about,cast,Path(original),schools,outro]
