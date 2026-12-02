@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>places.ie – Preview before you visit | by Autism &amp; Me</title>
-<meta name="description" content="places.ie by Autism &amp; Me: see a place before you go, then let your phone guide you on the day.">
+<meta name="description" content="places.ie by Autism &amp; Me: venues show the standard they meet with a Bronze, Silver or Gold badge. Visitors see the place before they go, then let their phone guide them on the day.">
 <meta name="theme-color" content="#0F3D2E">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +131,33 @@ video a{color:var(--ivory)}
 @media (min-width:1200px){.scroller{margin:0;padding-inline:0;scroll-padding-inline:0}}
 .arrow{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;padding:0}
 .arrow:hover{background:var(--green);color:#fff}
+
+/* ---------- the places.ie standard ---------- */
+#standard{padding-bottom:clamp(8px,2vw,24px)}
+.levels{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:1fr;gap:14px}
+.lvl{display:grid;grid-template-columns:92px 1fr;column-gap:16px;align-items:center;background:var(--paper-2);border-radius:var(--r);padding:16px}
+.lvl .shield{grid-row:1/3;width:92px;height:auto}
+.lvl h3{font-size:var(--fs-h3);color:var(--green);align-self:end}
+.lvl p{margin:4px 0 0;font-size:var(--fs-small);color:var(--mute);align-self:start}
+.shield .bt{font-family:var(--sans);fill:#FAF7F0}
+.shield .bt.s{font-size:11px;font-weight:700;letter-spacing:.02em}
+.shield .bt.n{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.03em}
+@media (min-width:768px){
+ .levels{grid-template-columns:repeat(3,1fr);gap:20px}
+ .lvl{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 20px 28px}
+ .lvl .shield{grid-row:auto;width:120px;margin-bottom:10px}
+ .lvl h3,.lvl p{align-self:auto}
+}
+.stdgrid{display:grid;grid-template-columns:1fr;gap:0}
+.stdgrid>div{padding:20px 0;border-top:1px solid var(--line)}
+.stdgrid>div:last-child{border-bottom:1px solid var(--line)}
+.stdgrid h3{font-size:var(--fs-h3);color:var(--green);margin-bottom:8px}
+.stdgrid p{margin:0}
+@media (min-width:768px){
+ .stdgrid{grid-template-columns:1fr 1fr;column-gap:40px}
+ .stdgrid>div:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+.fine{font-size:var(--fs-small);color:var(--mute);margin:18px 0 0}
 
 /* ---------- I am a... ---------- */
 #iam{padding-top:clamp(48px,7vw,96px)}
@@ -305,7 +332,7 @@ footer p{margin:0 0 6px}
 
 <header class="bar">
  <div class="wrap">
-  <a class="mark" href="#top" aria-label="places.ie by Autism &amp; Me, back to top"><b>places.ie</b><span>by Autism &amp; Me</span></a>
+  <a class="mark" href="#top" aria-label="places.ie by Autism &amp; Me, back to top"><b>places.ie</b> <span>by Autism &amp; Me</span></a>
   <div class="bar-end">
   <a class="bar-cta" href="#join">Become a founding venue</a>
   <nav aria-label="Sections">
@@ -315,9 +342,11 @@ footer p{margin:0 0 6px}
     Menu
    </button>
    <ul class="menu" id="site-menu">
+    <li><a href="#standard">The places.ie standard</a></li>
     <li><a href="#see">See it in action</a></li>
     <li><a href="#guide">Try the route guide</a></li>
     <li><a href="#walk">Walk the floor plan</a></li>
+    <li><a href="rooms360/index.html">Look around a room in 360</a></li>
     <li><a href="#more">More places</a></li>
     <li><a href="#art">Leda's art</a></li>
     <li><a href="#how">How we work with you</a></li>
@@ -333,10 +362,75 @@ footer p{margin:0 0 6px}
 <div class="hero" id="top">
  <div class="wrap grid">
   <h1>Preview before you visit.</h1>
-  <p class="promise">See a place before you go, then let your phone guide you on the day: from the door to reception, your seat and your appointment.</p>
+  <p class="promise">Venues show the standard they meet. Visitors see the place before they go, then their phone guides them on the day.</p>
  </div>
  <p class="offerbar" role="note"><span class="wrap"><span><b>Founding offer:</b> 25% off for the first venue in each sector to register.</span> <a href="#join">See the offer</a></span></p>
 </div>
+
+<section class="wrap sec" id="standard" aria-labelledby="h-std">
+ <h2 id="h-std">The places.ie standard</h2>
+ <p class="lede">A venue shows the standard it meets, on its door, on its website and on its places.ie page. Visitors can trust what they see, because we assessed it.</p>
+ <ul class="levels" aria-label="The three levels">
+  <li class="lvl">
+   <svg class="shield" viewBox="0 0 120 144" width="120" height="144" role="img" aria-labelledby="bd-bronze">
+      <title id="bd-bronze">places.ie standard, Bronze level badge</title>
+      <path d="M60 4 L110 21 V71 C110 104 88 128 60 140 C32 128 10 104 10 71 V21 Z" fill="#A8683A" stroke="#0F3D2E" stroke-width="2"/>
+      <path d="M60 14 L100 27 V71 C100 98 83 118 60 129 C37 118 20 98 20 71 V27 Z" fill="#0F3D2E"/>
+      <text x="60" y="44" text-anchor="middle" class="bt s">places.ie</text>
+      <text x="60" y="58" text-anchor="middle" class="bt s">standard</text>
+      <text x="60" y="88" text-anchor="middle" class="bt n">BRONZE</text>
+      <circle cx="60" cy="108" r="3.6" fill="#A8683A"/>
+    </svg>
+   <h3>Bronze</h3>
+   <p>Meets the essential points of the standard for its sector.</p>
+  </li>
+  <li class="lvl">
+   <svg class="shield" viewBox="0 0 120 144" width="120" height="144" role="img" aria-labelledby="bd-silver">
+      <title id="bd-silver">places.ie standard, Silver level badge</title>
+      <path d="M60 4 L110 21 V71 C110 104 88 128 60 140 C32 128 10 104 10 71 V21 Z" fill="#B4BBC2" stroke="#0F3D2E" stroke-width="2"/>
+      <path d="M60 14 L100 27 V71 C100 98 83 118 60 129 C37 118 20 98 20 71 V27 Z" fill="#0F3D2E"/>
+      <text x="60" y="44" text-anchor="middle" class="bt s">places.ie</text>
+      <text x="60" y="58" text-anchor="middle" class="bt s">standard</text>
+      <text x="60" y="88" text-anchor="middle" class="bt n">SILVER</text>
+      <circle cx="53" cy="108" r="3.6" fill="#B4BBC2"/><circle cx="66" cy="108" r="3.6" fill="#B4BBC2"/>
+    </svg>
+   <h3>Silver</h3>
+   <p>Meets the essential points and a wider set of further points.</p>
+  </li>
+  <li class="lvl">
+   <svg class="shield" viewBox="0 0 120 144" width="120" height="144" role="img" aria-labelledby="bd-gold">
+      <title id="bd-gold">places.ie standard, Gold level badge</title>
+      <path d="M60 4 L110 21 V71 C110 104 88 128 60 140 C32 128 10 104 10 71 V21 Z" fill="#C9A45F" stroke="#0F3D2E" stroke-width="2"/>
+      <path d="M60 14 L100 27 V71 C100 98 83 118 60 129 C37 118 20 98 20 71 V27 Z" fill="#0F3D2E"/>
+      <text x="60" y="44" text-anchor="middle" class="bt s">places.ie</text>
+      <text x="60" y="58" text-anchor="middle" class="bt s">standard</text>
+      <text x="60" y="88" text-anchor="middle" class="bt n">GOLD</text>
+      <circle cx="47" cy="108" r="3.6" fill="#C9A45F"/><circle cx="60" cy="108" r="3.6" fill="#C9A45F"/><circle cx="73" cy="108" r="3.6" fill="#C9A45F"/>
+    </svg>
+   <h3>Gold</h3>
+   <p>Meets every applicable point. Each one is checked on site.</p>
+  </li>
+ </ul>
+ <div class="stdgrid">
+  <div>
+   <h3>How we assess</h3>
+   <p>Autism &amp; Me assesses each venue independently, against named standards for its sector. For healthcare, we assess against four HSE accessibility documents. The badge shows the level reached and the date we assessed it.</p>
+  </div>
+  <div>
+   <h3>Who can change what</h3>
+   <p>Only the venue can edit its information, through its own login. We verify anything that affects the badge. Visitors can view everything but cannot edit it.</p>
+  </div>
+  <div>
+   <h3>Observations, not guarantees</h3>
+   <p>The information is what we observed on the assessment date. Places change, so things can change too.</p>
+  </div>
+  <div>
+   <h3>Temporary notices</h3>
+   <p>A venue can post a dated notice at the top of its guide. For example, an illness outbreak, building works or a lift out of order. The notice comes down when things are back to normal.</p>
+  </div>
+ </div>
+ <p class="fine">The places.ie standard is awarded by Autism &amp; Me. It is not an HSE or government award.</p>
+</section>
 
 <section class="wrap" id="iam" aria-labelledby="h-iam">
  <h2 id="h-iam">I am a&hellip;</h2>
@@ -376,7 +470,7 @@ footer p{margin:0 0 6px}
     <li>Wait in your car, or ask for a host to meet you.</li>
     <li>An "I'd like some help" card to show staff, without having to explain.</li>
    </ul>
-   <a class="btn alt" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a>
+   <div class="btns"><a class="btn alt" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="rooms360/index.html">Look around a room in 360</a></div>
   </div>
   <div class="phone">
    <iframe src="guide/index.html" title="places.ie route guide, interactive sample on a phone-sized screen" loading="lazy"></iframe>
@@ -391,7 +485,7 @@ footer p{margin:0 0 6px}
   </div>
   <div class="body">
    <p class="lede">Scroll and a venue's floor plan turns into a 3D walk-through, so a visitor can learn the route before they arrive. This is a sample, and the dimensions are estimated.</p>
-   <a class="btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a>
+   <div class="btns"><a class="btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="rooms360/index.html">Look around a room in 360</a></div>
   </div>
  </div>
  <iframe class="plan" src="walkthrough/index.html" title="Sample floor plan turning into a 3D walk-through, scroll to explore" loading="lazy"></iframe>
@@ -421,7 +515,7 @@ footer p{margin:0 0 6px}
  <p class="lede">Original artwork by Leda, our Autist in Residence. Bright, joyful pieces for waiting rooms, receptions and quiet spaces.</p>
  <div class="pick">
   <button class="arrow" type="button" id="art-prev" aria-label="Previous print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <ul class="scroller artscroll" id="art-scroll" role="region" aria-label="Leda's framed prints, scroll sideways" tabindex="0">
+  <ul class="scroller artscroll" id="art-scroll" aria-label="Leda's framed prints, scroll sideways" tabindex="0">
    <li class="art">
     <figure class="print"><div class="frame"><div class="mount"><img src="art/01-blue-cat.jpg" width="534" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Blue Cat"></div></div></figure>
     <h3>Blue Cat</h3>
@@ -481,7 +575,7 @@ footer p{margin:0 0 6px}
    <a class="btn" href="https://revolut.me/thomast7zj" target="_blank" rel="noopener">Pay with Revolut<span class="vh"> (opens in a new tab)</span></a>
   </div>
  </div>
- <p class="bulk">Larger orders for offices, clinics and other spaces: bulk discounts apply &mdash; with Leda's approval 😏. Email <a href="mailto:contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com">contactautismandme@gmail.com</a> with how many prints and which designs.</p>
+ <p class="bulk">Larger orders for offices, clinics and other spaces: bulk discounts apply, with Leda's approval 😏. Email <a href="mailto:contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com">contactautismandme@gmail.com</a> with how many prints and which designs.</p>
 </section>
 
 <section class="wrap sec how" id="how" aria-labelledby="h-how">
@@ -506,7 +600,7 @@ footer p{margin:0 0 6px}
   <div class="wrap grid">
    <div class="intro">
     <h2 id="h-join">Become a founding venue</h2>
-    <p>We are inviting our first venues to shape places.ie with us: GP practices, libraries, theatres, council offices and shared office buildings. If people visit your building, we would love to talk.</p>
+    <p>We are inviting our first venues to shape places.ie with us: GP practices, libraries, theatres, council offices and shared office buildings. If people visit your building, we would love to talk. Founding venues are assessed for the places.ie badge as part of joining.</p>
    </div>
    <div class="offer">
     <h3>Founding offer</h3>
@@ -605,11 +699,11 @@ document.addEventListener('click',function(e){if(b.getAttribute('aria-expanded')
 var A=[
  {k:'visitor',h:'visitor',l:'Visitor',d:"I'd like to know what to expect before I go.",m:['guide','gp'],cta:'guide',t:"You can see where you are going, step by step, before you leave home. On the day, your phone guides you from the door to reception and your seat, at your own pace."},
  {k:'carer',h:'carer',l:'Parent or carer',d:'I want to prepare someone for a visit.',m:['guide','gp'],cta:'guide',t:"Look at the rooms together beforehand, or switch on Blue Cat mode to walk through the visit in Blue Cat's eyes. A first visit then feels familiar, and the help card is there if a moment gets hard."},
- {k:'gp',h:'gp',l:'GP practice or clinic',d:'I want calmer arrivals and fewer questions at the desk.',m:['gp','how'],cta:'join',sec:'GP practices & clinics',t:"When people know the route, the waiting room and what happens next, arrivals are calmer and the desk fields fewer questions. We design the guide with your team, and you stay in control of what is shown."},
- {k:'library',h:'library',l:'Library',d:'I want everyone to feel welcome.',m:['library','how'],cta:'join',sec:'Libraries',t:"A guide that shows the door, the quiet seats and where to ask for help lets every visitor feel at home from the first minute. We build it with your staff in a day, then come back to see how it is working."},
- {k:'theatre',h:'theatre',l:'Theatre or arts venue',d:'I want audiences to arrive relaxed.',m:['walk','how'],cta:'join',sec:'Theatres & arts venues',t:"Seeing the foyer, the route to the seat and the exits ahead of time helps audiences arrive relaxed and enjoy the show. The floor plan below is a GP practice sample, to show the idea. A theatre sample is coming next."},
- {k:'council',h:'council',l:'Council or public body',d:'I want accessible services everyone can use.',m:['how','walk'],cta:'join',sec:'Councils & public bodies',t:"Public services work best when the environment does the explaining. A clear preview of each office and a guided route on the day make your service easier for everyone to use. See how we work, and walk a sample floor plan."},
- {k:'office',h:'office',l:'Shared office building',d:'I want visitors to find their meeting easily.',m:['office','how'],cta:'join',sec:'Shared office buildings',t:"Visitors can see the entrance, the lift and the way to the meeting room before they arrive, and a host can meet them if they ask. Fewer missed turns, a calmer start to every meeting."}
+ {k:'gp',h:'gp',l:'GP practice or clinic',d:'I want to show the standard my practice meets.',m:['gp','how'],cta:'join',sec:'GP practices & clinics',t:"We assess your practice against four HSE accessibility documents. The badge shows the level you reach and the date we assessed it, and you display it on your door, your website and your places.ie page. Patients can also preview the visit before they come. You stay in control of what is shown."},
+ {k:'library',h:'library',l:'Library',d:'I want to show that everyone is welcome.',m:['library','how'],cta:'join',sec:'Libraries',t:"We assess your library against the standard for its sector, and you display the badge at the door, on your website and on your places.ie page. The guide then shows the door, the quiet seats and where to ask for help. We build it with your staff in a day, then come back to see how it is working."},
+ {k:'theatre',h:'theatre',l:'Theatre or arts venue',d:'I want to show the standard my venue meets.',m:['walk','how'],cta:'join',sec:'Theatres & arts venues',t:"We assess your venue against the standard for its sector, and the badge shows the level reached and the date. Audiences can then see the foyer, the route to the seat and the exits ahead of time. The floor plan below is a GP practice sample, to show the idea. A theatre sample is coming next."},
+ {k:'council',h:'council',l:'Council or public body',d:'I want to show the standard our offices meet.',m:['how','walk'],cta:'join',sec:'Councils & public bodies',t:"We assess each office against the named standards for its sector, and the badge shows the level reached and the date. A clear preview of each office and a guided route on the day make your service easier for everyone to use. See how we work, and walk a sample floor plan."},
+ {k:'office',h:'office',l:'Shared office building',d:'I want to show the standard my building meets.',m:['office','how'],cta:'join',sec:'Shared office buildings',t:"We assess your building against the standard for its sector, and the badge shows the level reached and the date. Visitors can see the entrance, the lift and the way to the meeting room before they arrive, and a host can meet them if they ask."}
 ];
 var V={gp:['A GP practice','demo','demo-poster.jpg','90 seconds'],library:['A library','library','library-poster.jpg','90 seconds'],office:['A shared office','office','office-poster.jpg','90 seconds'],how:['How we work with you','how-we-work','how-poster.jpg','2 minutes']};
 var sc=document.getElementById('scroller'),pv=document.getElementById('preview'),live=document.getElementById('live'),cur=null;
@@ -634,7 +728,7 @@ function pick(k,user){
  cur=k;
  cards().forEach(function(b){b.setAttribute('aria-pressed',String(b.id==='c-'+k))});
  var sec=a.sec?' data-sector="'+esc(a.sec)+'"':'';
- var cta=a.cta==='guide'?'<div class="btns"><a class="btn" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="#register" data-join>Become a founding venue</a></div>':'<p class="offerline">Founding offer: 25% off for the first venue in each sector to register.</p><p>Brighten your space with Leda\'s art: <a href="#art">see below</a>.</p><div class="btns"><a class="btn" href="#register" data-join'+sec+'>Become a founding venue</a> <a class="btn alt" href="#guide">Try the route guide</a></div>';
+ var cta=a.cta==='guide'?'<div class="btns"><a class="btn" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="#register" data-join>Become a founding venue</a></div>':'<p class="offerline">Founding offer: 25% off for the first venue in each sector to register.</p><p>See the three levels in <a href="#standard">The places.ie standard</a>. Take a <a href="rooms360/index.html">360 look around a sample room</a>. Brighten your space with Leda\'s art: <a href="#art">see below</a>.</p><div class="btns"><a class="btn" href="#register" data-join'+sec+'>Become a founding venue</a> <a class="btn alt" href="#guide">Try the route guide</a></div>';
  pv.innerHTML='<h3 id="h-prev">Your preview: '+esc(a.l)+'</h3><p class="pmsg">'+esc(a.t)+'</p><div class="pmedia">'+a.m.map(media).join('')+'</div><div>'+cta+'</div>';
  pv.hidden=false;pv.setAttribute('aria-labelledby','h-prev');
  live.textContent='Showing the preview for '+a.l+'.';

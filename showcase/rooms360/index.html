@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Look around the room | places.ie by Autism &amp; Me</title>
+<meta name="description" content="Look around three sample rooms in 360, with a written description and a sensory note for each. A places.ie sample by Autism &amp; Me.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="vendor/pannellum.css">
+<style>
+:root{--green:#0F3D2E;--green-2:#1A5240;--gold:#B8965A;--gold-pale:#E9D9B5;--ivory:#FAF7F0;--paper-2:#F1ECE1;--ink:#17231E;--mute:#4A5750;--line:#DDD5C4;--edge:#6B7A72;--on-green:#DCE4DE;
+ --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--r:6px;--gut:clamp(20px,5vw,48px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1.0625rem/1.62 var(--sans)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+a{color:var(--green);text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:2px}
+.hero :focus-visible{outline-color:var(--gold-pale)}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--ivory);padding:12px 16px;border-radius:var(--r);text-decoration:none}
+.skip:focus{top:12px}
+.hero{background:var(--green);color:var(--ivory)}
+.hero .wrap{padding-top:12px;padding-bottom:clamp(24px,6vw,64px)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-pale);font-weight:700}
+.hero h1{font-size:clamp(2.5rem,1.5rem + 5vw,4.5rem);color:var(--ivory);margin:12px 0 0;line-height:1}
+.hero p{color:var(--on-green);font-size:clamp(1rem,1rem + .5vw,1.3rem);margin:14px 0 0}
+main{padding-block:32px 24px}
+.scenes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;border:0}
+.scenes legend{font-weight:700;padding:0;margin-bottom:8px}
+.sb,.ctl{font:700 1rem/1.2 var(--sans);min-height:48px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sb:hover,.ctl:hover{background:var(--paper-2)}
+.sb[aria-pressed="true"]{background:var(--green);color:var(--ivory)}
+#viewer{width:100%;height:min(62vh,520px);min-height:320px;border-radius:var(--r);background:var(--ink);overflow:hidden}
+.ctls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ctl{min-width:48px;padding:0 14px}
+.ctl.reset{margin-inline-start:auto}
+.note{font-size:.9375rem;color:var(--mute);margin:14px 0 0}
+.pnlm-hotspot-base.hs{width:auto;height:auto;background:none;border-radius:0}
+.hs{display:block}
+.hs .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--green);box-shadow:0 0 0 2px var(--ivory)}
+.hs .lab{position:absolute;left:50%;top:28px;transform:translateX(-50%);white-space:nowrap;background:var(--green);color:var(--ivory);border:1px solid var(--gold-pale);font:700 .9375rem/1.25 var(--sans);padding:4px 10px;border-radius:var(--r);pointer-events:none}
+.alt{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.alt h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);color:var(--green);margin-bottom:12px}
+.alt h3{font-size:1.5rem;color:var(--green);margin:20px 0 6px}
+.alt dl{margin:0;display:grid;gap:4px 0}
+.alt dt{font-weight:700;margin-top:10px}
+.alt dd{margin:0;max-width:62ch}
+.alt ul{margin:6px 0 0;padding-left:1.2em}
+.alt[hidden]{display:none}
+.labels{background:var(--paper-2);border-radius:var(--r);padding:16px;margin-top:32px}
+.labels p{margin:0 0 .4em}
+.labels p:last-child{margin:0}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin-top:40px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--mute)}
+footer .wrap{padding-block:28px 40px}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hero">
+ <div class="wrap">
+  <a class="back" href="../index.html">Back to places.ie</a>
+  <h1>Look around the room</h1>
+  <p>Drag or swipe to look around. You can also use the buttons under the picture. Everything you see is written down below, so you do not need the 360 view.</p>
+ </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+ <fieldset class="scenes" id="scenes">
+  <legend>Choose a room</legend>
+  <button class="sb" type="button" data-s="toilet" aria-pressed="true">Accessible toilet</button>
+  <button class="sb" type="button" data-s="corridor" aria-pressed="false">Corridor</button>
+  <button class="sb" type="button" data-s="lounge" aria-pressed="false">Lounge</button>
+ </fieldset>
+
+ <div id="viewer" role="group" aria-label="360 degree view of the accessible toilet. Drag to look around. A written description follows."></div>
+ <p class="vh" id="live" role="status" aria-live="polite"></p>
+ <div class="ctls" role="group" aria-label="View controls">
+  <button class="ctl" type="button" data-a="left" aria-label="Look left">&larr; Left</button>
+  <button class="ctl" type="button" data-a="right" aria-label="Look right">Right &rarr;</button>
+  <button class="ctl" type="button" data-a="up" aria-label="Look up">&uarr; Up</button>
+  <button class="ctl" type="button" data-a="down" aria-label="Look down">&darr; Down</button>
+  <button class="ctl" type="button" data-a="in" aria-label="Zoom in">Zoom in</button>
+  <button class="ctl" type="button" data-a="out" aria-label="Zoom out">Zoom out</button>
+  <button class="ctl reset" type="button" data-a="reset">Reset view</button>
+ </div>
+ <p class="note">The labelled dots point out things that matter in the room. They are listed in writing below.</p>
+
+ <section class="alt" id="alt-toilet" aria-labelledby="h-toilet">
+  <h2 id="h-toilet">In words: accessible toilet</h2>
+  <p>An accessible toilet and level shower in a clinic. The door is wide. There is a grab rail beside the toilet and a red alarm cord that hangs down the wall. The sink is fixed to the wall. The shower has no step.</p>
+  <dl>
+   <dt>Sound</dt><dd>Hard tiled walls, so voices and running water echo.</dd>
+   <dt>Light</dt><dd>Bright, even white light. No windows.</dd>
+   <dt>How busy</dt><dd>A private room, used by one person at a time.</dd>
+  </dl>
+  <h3>Marked in the view</h3>
+  <ul><li>Grab rail</li><li>Alarm cord</li><li>Level shower, no step</li><li>Sink</li><li>Door</li></ul>
+ </section>
+ <section class="alt" id="alt-corridor" aria-labelledby="h-corridor" hidden>
+  <h2 id="h-corridor">In words: corridor</h2>
+  <p>A clean white corridor with doors along both sides. The floor is hard and level. The corridor opens out at both ends.</p>
+  <dl>
+   <dt>Sound</dt><dd>Hard floor and walls, so footsteps echo.</dd>
+   <dt>Light</dt><dd>Bright, even light from ceiling lights.</dd>
+   <dt>How busy</dt><dd>Quiet in this picture. There are no people in it.</dd>
+  </dl>
+  <h3>Marked in the view</h3>
+  <ul><li>Doors on both sides</li><li>Hard floor, footsteps echo</li></ul>
+ </section>
+ <section class="alt" id="alt-lounge" aria-labelledby="h-lounge" hidden>
+  <h2 id="h-lounge">In words: lounge</h2>
+  <p>A shared lounge with orange armchairs and a sofa around low tables. There is a tall window at one end and glass screens between the seating areas. This room is a 3D picture, not a photograph.</p>
+  <dl>
+   <dt>Sound</dt><dd>Soft seats help, but glass and hard floors can carry sound.</dd>
+   <dt>Light</dt><dd>Bright daylight from the tall window, with sunny patches on the floor.</dd>
+   <dt>How busy</dt><dd>No people in this picture. The seats are in small groups, so you can sit away from others.</dd>
+  </dl>
+  <h3>Marked in the view</h3>
+  <ul><li>Soft seats</li><li>Bright window</li><li>Quieter corner</li></ul>
+ </section>
+
+ <div class="labels">
+  <p><b>Sample rooms. Photos: Adobe Stock. Not a real venue.</b></p>
+  <p>Real guides use 360 photos taken in your own building.</p>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><a href="../index.html">Back to places.ie</a></p>
+  <p>places.ie is by Autism &amp; Me, Waterford, Ireland.</p>
+ </div>
+</footer>
+
+<script src="vendor/pannellum.js"></script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function hs(p,y,t){return {pitch:p,yaw:y,type:'info',text:t,createTooltipFunc:function(div,txt){div.className+=' hs';div.setAttribute('aria-hidden','true');div.removeAttribute('tabindex');var d=document.createElement('span');d.className='dot';var l=document.createElement('span');l.className='lab';l.textContent=txt;div.appendChild(d);div.appendChild(l)},createTooltipArgs:t}}
+var S={
+ toilet:{name:'accessible toilet',panorama:'img/toilet.jpg',yaw:-15,pitch:-15,hfov:85,hotSpots:[hs(-22,-17,'Grab rail'),hs(-38,-9,'Alarm cord'),hs(-48,-108,'Level shower, no step'),hs(-43,43,'Sink'),hs(-11,157,'Door')]},
+ corridor:{name:'corridor',panorama:'img/corridor.jpg',yaw:80,pitch:-15,hfov:85,hotSpots:[hs(-9,94,'Doors on both sides'),hs(-63,22,'Hard floor, footsteps echo')]},
+ lounge:{name:'lounge',panorama:'img/lounge.jpg',yaw:-30,pitch:-15,hfov:85,hotSpots:[hs(-45,-3,'Soft seats'),hs(16,-89,'Bright window'),hs(-22,63,'Quieter corner')]}
+};
+var cur='toilet';
+var v=pannellum.viewer('viewer',{default:{firstScene:'toilet',sceneFadeDuration:0,autoLoad:true,showControls:false,showFullscreenCtrl:false,showZoomCtrl:false,keyboardZoom:true,mouseZoom:false,autoRotate:0,compass:false,hfov:85,minHfov:50,maxHfov:120},scenes:S});
+var box=document.getElementById('viewer');
+function anim(){return !rm}
+function go(a){
+ if(a==='left')v.setYaw(v.getYaw()-20,anim());
+ else if(a==='right')v.setYaw(v.getYaw()+20,anim());
+ else if(a==='up')v.setPitch(Math.min(85,v.getPitch()+15),anim());
+ else if(a==='down')v.setPitch(Math.max(-85,v.getPitch()-15),anim());
+ else if(a==='in')v.setHfov(Math.max(50,v.getHfov()-15),anim());
+ else if(a==='out')v.setHfov(Math.min(120,v.getHfov()+15),anim());
+ else if(a==='reset'){var s=S[cur];v.setYaw(s.yaw,anim());v.setPitch(s.pitch,anim());v.setHfov(s.hfov,anim())}
+}
+[].forEach.call(document.querySelectorAll('.ctl'),function(b){b.addEventListener('click',function(){go(b.getAttribute('data-a'))})});
+[].forEach.call(document.querySelectorAll('.sb'),function(b){b.addEventListener('click',function(){
+ var k=b.getAttribute('data-s');if(k===cur)return;cur=k;v.loadScene(k);
+ [].forEach.call(document.querySelectorAll('.sb'),function(x){x.setAttribute('aria-pressed',String(x===b))});
+ ['toilet','corridor','lounge'].forEach(function(n){document.getElementById('alt-'+n).hidden=n!==k});
+ box.setAttribute('aria-label','360 degree view of the '+S[k].name+'. Drag to look around. A written description follows.');
+ document.getElementById('live').textContent='Showing the '+S[k].name+'. The written description is below the picture.';
+})});
+/* keyboard on the picture itself: arrow keys look, plus and minus zoom */
+box.setAttribute('tabindex','0');
+box.addEventListener('keydown',function(e){var m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'in','=':'in','-':'out'}[e.key];if(m){e.preventDefault();e.stopPropagation();go(m)}},true);
+})();
+</script>
+</body>
+</html>
