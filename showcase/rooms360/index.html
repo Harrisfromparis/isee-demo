@@ -30,25 +30,42 @@ a{color:var(--green);text-underline-offset:.22em}
 .hero h1{font-size:clamp(2.5rem,1.5rem + 5vw,4.5rem);color:var(--ivory);margin:12px 0 0;line-height:1}
 .hero p{color:var(--on-green);font-size:clamp(1rem,1rem + .5vw,1.3rem);margin:14px 0 0}
 main{padding-block:32px 24px}
-.scenes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;border:0}
+@media (min-width:1024px){
+ main{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;align-items:start;padding-block:40px 24px}
+ .scenes,.labels{grid-column:1/-1}
+ .stage{grid-column:1/8}
+ .words{grid-column:8/13}
+ .words .alt{margin-top:0;padding-top:0;border-top:0}
+ #viewer{height:min(70vh,600px)}
+}
+.hero h1::before{content:"";display:block;width:32px;height:2px;background:var(--gold);margin-bottom:20px}
+.scenes{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:0 0 16px;padding:0;border:0}
+.scenes .sb{border-radius:0;margin-left:-1.5px;padding:0 16px}
+.scenes .sb:nth-of-type(1){border-radius:var(--r) 0 0 var(--r);margin-left:0}
+.scenes .sb:nth-of-type(3){border-radius:0 var(--r) var(--r) 0}
+.scenes legend{grid-column:1/-1}
+@media (max-width:479px){.scenes{grid-template-columns:1fr 1fr 1fr}.scenes .sb{padding:0 6px;font-size:.9375rem}}
 .scenes legend{font-weight:700;padding:0;margin-bottom:8px}
-.sb,.ctl{font:700 1rem/1.2 var(--sans);min-height:48px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sb,.ctl{font:700 1rem/1.2 var(--sans);min-height:48px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .sb:hover,.ctl:hover{background:var(--paper-2)}
+.sb:active,.ctl:active{transform:scale(.98)}
 .sb[aria-pressed="true"]{background:var(--green);color:var(--ivory)}
+.sb[aria-pressed="true"]:hover{background:var(--green-2)}
 #viewer{width:100%;height:min(62vh,520px);min-height:320px;border-radius:var(--r);background:var(--ink);overflow:hidden}
-.ctls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.ctl{min-width:48px;padding:0 14px}
-.ctl.reset{margin-inline-start:auto}
+.ctls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.ctl{min-width:48px;padding:0 10px}
+.ctl.reset{white-space:nowrap;grid-column:1/-1;border-color:transparent;text-decoration:underline;text-underline-offset:.22em}
+@media (min-width:600px){.ctls{grid-template-columns:repeat(6,auto) 1fr;justify-content:start}.ctl.reset{grid-column:auto;justify-self:end}}
 .note{font-size:.9375rem;color:var(--mute);margin:14px 0 0}
 .pnlm-hotspot-base.hs{width:auto;height:auto;background:none;border-radius:0}
 .hs{display:block}
 .hs .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--green);box-shadow:0 0 0 2px var(--ivory)}
 .hs .lab{position:absolute;left:50%;top:28px;transform:translateX(-50%);white-space:nowrap;background:var(--green);color:var(--ivory);border:1px solid var(--gold-pale);font:700 .9375rem/1.25 var(--sans);padding:4px 10px;border-radius:var(--r);pointer-events:none}
 .alt{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
-.alt h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);color:var(--green);margin-bottom:12px}
+.alt h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.25rem);color:var(--green);margin-bottom:12px}
 .alt h3{font-size:1.5rem;color:var(--green);margin:20px 0 6px}
 .alt dl{margin:0;display:grid;gap:4px 0}
-.alt dt{font-weight:700;margin-top:10px}
+.alt dt{font-weight:700;margin-top:14px}
 .alt dd{margin:0;max-width:62ch}
 .alt ul{margin:6px 0 0;padding-left:1.2em}
 .alt[hidden]{display:none}
@@ -79,6 +96,7 @@ footer p{margin:0 0 6px}
   <button class="sb" type="button" data-s="lounge" aria-pressed="false">Lounge</button>
  </fieldset>
 
+ <div class="stage">
  <div id="viewer" role="group" aria-label="360 degree view of the accessible toilet. Drag to look around. A written description follows."></div>
  <p class="vh" id="live" role="status" aria-live="polite"></p>
  <div class="ctls" role="group" aria-label="View controls">
@@ -91,6 +109,8 @@ footer p{margin:0 0 6px}
   <button class="ctl reset" type="button" data-a="reset">Reset view</button>
  </div>
  <p class="note">The labelled dots point out things that matter in the room. They are listed in writing below.</p>
+ </div>
+ <div class="words">
 
  <section class="alt" id="alt-toilet" aria-labelledby="h-toilet">
   <h2 id="h-toilet">In words: accessible toilet</h2>
@@ -126,6 +146,7 @@ footer p{margin:0 0 6px}
   <ul><li>Soft seats</li><li>Bright window</li><li>Quieter corner</li></ul>
  </section>
 
+ </div>
  <div class="labels">
   <p><b>Sample rooms. Photos: Adobe Stock. Not a real venue.</b></p>
   <p>Real guides use 360 photos taken in your own building.</p>
