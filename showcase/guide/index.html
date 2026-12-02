@@ -604,10 +604,10 @@ const LIB_STEPS=[
   path:()=>[[370,100],[370,322],[300,322],[300,392]]}];
 
 const LIBCARD=['Hello, I\'d like help finding a quiet place to sit.','Hello, I\'d like help to join the library.','Hello, I\'d like help to use a computer.'];
-const PLACES={house:{name:'Riverside House',sub:'Meeting on floor 2',desc:'Waterford. A calm, step-by-step guide from the street to your meeting on the 2nd floor, with one tap per step.',appt:['Meeting','11:00 with Aoife at Harbour Design, Suite 2.53 (sample)'],intro:"Let's go to your meeting together.",standard:{level:'Gold',assessed:'12 November 2026'}},
- gp:{name:'Riverside Family Practice',sub:'GP visit',desc:'Waterford. A calm, step-by-step guide from the car park to your appointment, with one tap per step.',appt:['Appointment','10:30 with Dr Byrne, Room 1 (sample)'],intro:"Let's walk it together.",standard:{level:'Gold',assessed:'12 November 2026'},
+const PLACES={house:{name:'Riverside House',sub:'Meeting on floor 2',desc:'Waterford. A calm, step-by-step guide from the street to your meeting on the 2nd floor, with one tap per step.',appt:['Meeting','11:00 with Aoife at Harbour Design, Suite 2.53 (sample)'],intro:"Let's go to your meeting together.",standard:{assessed:'12 November 2026'}},
+ gp:{name:'Riverside Family Practice',sub:'GP visit',desc:'Waterford. A calm, step-by-step guide from the car park to your appointment, with one tap per step.',appt:['Appointment','10:30 with Dr Byrne, Room 1 (sample)'],intro:"Let's walk it together.",standard:{assessed:'12 November 2026'},
   notice:{text:'Sample notice: the lift is out of order until Friday. Step-free visitors, please use the side entrance.',posted:'2026-12-02'}},
- lib:{name:'Riverside Library',sub:'Library visit',desc:'Waterford. A calm, step-by-step guide from the square to a quiet seat, with one tap per step. Drop in any time.',appt:['Visit','Drop-in. No appointment needed (sample)'],intro:"Let's visit the library together.",standard:{level:'Gold',assessed:'12 November 2026'}}};
+ lib:{name:'Riverside Library',sub:'Library visit',desc:'Waterford. A calm, step-by-step guide from the square to a quiet seat, with one tap per step. Drop in any time.',appt:['Visit','Drop-in. No appointment needed (sample)'],intro:"Let's visit the library together.",standard:{assessed:'12 November 2026'}}};
 
 /* ---------- Riverside House (sample): shared office building, meeting on floor 2 ---------- */
 const HM_CARD='Hello, I\'m here for an 11:00 meeting with Aoife at Harbour Design, Suite 2.53.';
@@ -824,7 +824,7 @@ function render(){
  $('#placeDesc').textContent=PL.desc;$('#fAppt').textContent=PL.appt[0];$('#fApptV').textContent=PL.appt[1];
  $('#h-intro').textContent=PL.intro;
  const SD=PL.standard;
- $('#stdLevel').textContent=`places.ie standard: ${SD.level} (sample)`;$('#stdDate').textContent=`Assessed ${SD.assessed} (sample)`;
+ $('#stdLevel').textContent='places.ie Gold Standard (sample)';$('#stdDate').textContent=`Assessed ${SD.assessed} (sample)`;
  renderNotice(PL);
  const total=R().reduce((n,s)=>n+mins(s),0);
  $('#nsteps').textContent=`${R().length} short steps`;
