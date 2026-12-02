@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>places.ie – Preview before you visit | by Autism &amp; Me</title>
+<meta name="description" content="places.ie by Autism &amp; Me: see a place before you go, then let your phone guide you on the day.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script>document.documentElement.className+=' js'</script>
+<style>
+/* places.ie showcase. Visual thesis: a calm printed guide.
+   Ivory paper, forest-green chapters, gold only as jewellery (hairlines, selection, focus on green).
+   Cormorant Garamond 600 for display, Atkinson Hyperlegible for everything read.
+   Mobile first: base styles are for 360-390px; min-width queries add columns. */
+:root{
+ --green:#0F3D2E;--green-2:#1A5240;--gold:#B8965A;--gold-pale:#E9D9B5;
+ --ivory:#FAF7F0;--paper-2:#F1ECE1;--ink:#17231E;--mute:#4A5750;--line:#DDD5C4;--edge:#6B7A72;
+ --on-green:#DCE4DE;--err:#8A1C1C;
+ --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+ --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --fs-display:clamp(2.75rem,1.5rem + 6.2vw,5.5rem);
+ --fs-h2:clamp(2.125rem,1.6rem + 2.2vw,3.25rem);
+ --fs-h3:clamp(1.5rem,1.3rem + .8vw,1.875rem);
+ --fs-body:1.0625rem;--fs-small:.9375rem;
+ --gut:clamp(20px,5vw,48px);--max:1120px;--r:6px;
+ --bar:60px;
+}
+@media (min-width:768px){:root{--fs-body:1.125rem}}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 var(--fs-body)/1.62 var(--sans)}
+::selection{background:var(--gold-pale);color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:2px}
+img,video,iframe{display:block;max-width:100%}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right))}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--ivory);padding:12px 16px;border-radius:var(--r);text-decoration:none}
+.skip:focus{top:12px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header: compact, sticky, disclosure menu ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+@supports (backdrop-filter:blur(8px)){.bar{background:rgba(250,247,240,.88);backdrop-filter:saturate(1.2) blur(8px)}}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar);position:relative}
+.mark{margin:0;display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--green);min-height:44px;align-items:center}
+.mark b{font:600 1.625rem/1 var(--serif);letter-spacing:-.01em}
+.mark span{font-size:.875rem;color:var(--mute)}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-right:-8px;font:700 1rem var(--sans);color:var(--green);background:transparent;border:0;border-radius:var(--r);cursor:pointer}
+.menu-btn:hover{background:var(--paper-2)}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+.menu-btn[aria-expanded="true"] .m{display:none}
+.js .menu-btn{display:inline-flex}
+.menu{list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;min-height:52px;color:var(--ink);text-decoration:none;font-size:1.0625rem}
+.menu a:hover{color:var(--green);text-decoration:underline}
+/* no-JS: list sits under the bar */
+html:not(.js) .bar .wrap{flex-wrap:wrap}
+html:not(.js) .bar-end{flex-wrap:wrap;width:100%}
+html:not(.js) .menu{display:flex;flex-wrap:wrap;gap:0 20px;width:100%;padding-bottom:8px}
+.js .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ivory);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -12px rgba(23,35,30,.18);padding:4px max(var(--gut),env(safe-area-inset-left)) 16px;max-height:calc(100dvh - var(--bar));overflow:auto}
+.js .menu.open{display:block}
+.js .menu li+li{border-top:1px solid var(--line)}
+.menu .go a{font-weight:700;color:var(--green)}
+.bar-end{display:flex;align-items:center;gap:8px}
+.bar-cta{display:none;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--green);color:var(--ivory);font-weight:700;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.bar-cta:hover{background:var(--green-2);color:#fff}
+.mark span{white-space:nowrap}
+@media (min-width:768px){
+ .bar-cta{display:inline-flex}
+ .js .menu{left:auto;right:max(var(--gut),env(safe-area-inset-right));width:340px;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding-inline:20px}
+}
+
+/* ---------- hero chapter ---------- */
+.hero{background:var(--green);color:var(--ivory)}
+.hero .wrap{padding-top:clamp(44px,9vw,120px);padding-bottom:clamp(36px,6vw,72px)}
+.hero h1{font-size:var(--fs-display);line-height:.98;color:var(--ivory);max-width:11ch;letter-spacing:-.015em}
+@media (min-width:600px){.hero h1{max-width:14ch}}
+.promise{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.5;color:var(--on-green);max-width:34ch;margin:24px 0 0}
+@media (min-width:1024px){
+ .hero .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+ .hero h1{grid-column:1/9;max-width:none}
+ .promise{grid-column:9/13;margin:0 0 .6em;padding-top:20px;border-top:1px solid var(--gold)}
+}
+.offerbar{margin:0;max-width:none;border-top:1px solid rgba(184,150,90,.45);color:var(--ivory);font-size:var(--fs-small)}
+.offerbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding-top:10px;padding-bottom:10px}
+.offerbar b{font-weight:700;color:var(--gold-pale)}
+.offerbar a{color:var(--ivory);display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.hero :focus-visible,.dark :focus-visible{outline-color:var(--gold-pale)}
+
+/* ---------- shared section rhythm ---------- */
+.sec{padding-block:clamp(64px,9vw,128px) 0}
+main h2{font-size:var(--fs-h2);color:var(--green);margin-bottom:.4em}
+.lede{color:var(--mute);margin-bottom:28px}
+.cap{font-size:var(--fs-small);color:var(--mute);margin:14px 0 0}
+video{width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);background:var(--green);color:var(--ivory);border:1.5px solid var(--green);font:700 1rem/1.3 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+video a{color:var(--ivory)}
+.btn:hover{background:var(--green-2);border-color:var(--green-2);color:#fff}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--green);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+@media (max-width:479px){.btns .btn{width:100%}}
+@media (min-width:1024px){
+ .split{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+ .split>.head{grid-column:1/5;padding-top:6px}
+ .split>.body{grid-column:5/13}
+ .split.rev>.head{grid-column:9/13;grid-row:1}
+ .split.rev>.body{grid-column:1/9;grid-row:1}
+}
+
+/* ---------- carousels (shared) ---------- */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 10px;align-items:center}
+.pick>.scroller{grid-column:1/-1;grid-row:1}
+.pick>.arrow:first-of-type{grid-column:2;grid-row:2}
+.pick>.arrow:last-of-type{grid-column:3;grid-row:2}
+.scroller{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:thin;scrollbar-color:var(--gold) var(--line);-webkit-overflow-scrolling:touch}
+.scroller>*{position:relative}
+.scroller:focus-visible{outline-offset:-3px}
+@media (min-width:1200px){.scroller{margin:0;padding-inline:0;scroll-padding-inline:0}}
+.arrow{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;padding:0}
+.arrow:hover{background:var(--green);color:#fff}
+
+/* ---------- I am a... ---------- */
+#iam{padding-top:clamp(48px,7vw,96px)}
+.card{flex:0 0 min(78%,300px);scroll-snap-align:start;text-align:left;font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid transparent;border-radius:var(--r);padding:18px 18px 20px;min-height:132px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card b{display:block;font:600 1.625rem/1.05 var(--serif);color:var(--green)}
+.card span{display:block;font-size:var(--fs-small);color:var(--mute);line-height:1.45}
+.card:hover{border-color:var(--edge)}
+.card[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.card[aria-pressed="true"] b{color:var(--ivory)}
+.card[aria-pressed="true"] span{color:var(--on-green)}
+.card[aria-pressed="true"]::after{content:"";width:28px;height:1px;background:var(--gold);margin-top:auto}
+.card:focus-visible{outline-offset:2px}
+@media (min-width:1024px){.card{flex-basis:calc((100% - 3*14px)/3.4)}}
+#preview{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+#preview[hidden]{display:none}
+#preview h3{font-size:var(--fs-h3);color:var(--green);margin-bottom:12px}
+.pmsg{max-width:60ch}
+.pmedia{display:grid;grid-template-columns:1fr;gap:32px;margin:28px 0}
+.pmedia h4{font:700 1rem/1.3 var(--sans);color:var(--ink);margin:0 0 10px}
+.pmedia .full{grid-column:1/-1}
+.pmedia .btn{margin-bottom:12px}
+@media (min-width:1024px){.pmedia{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
+.offerline{font-weight:700;color:var(--green);margin:0 0 6px}
+
+/* ---------- route guide ---------- */
+.ticks{list-style:none;padding:0;margin:0 0 24px;border-bottom:1px solid var(--line);max-width:52ch}
+.ticks li{padding:12px 0;border-top:1px solid var(--line)}
+.phone{width:100%}
+.phone iframe{width:100%;height:max(520px,min(80vh,780px));height:max(520px,min(80dvh,780px));border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.tryit{display:grid;gap:36px}
+@media (min-width:1024px){
+ .tryit{grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
+ .tryit .guide-copy{grid-column:1/6}
+ .tryit .phone{grid-column:7/13;justify-self:center}
+ .phone{width:404px;padding:12px;background:var(--ink);border-radius:40px;box-shadow:0 30px 60px -24px rgba(15,61,46,.35)}
+ .phone iframe{height:760px;border:0;border-radius:28px}
+}
+
+/* ---------- floor plan ---------- */
+.plan{width:100%;height:max(460px,72vh);height:max(460px,72dvh);border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-top:24px}
+@media (min-width:1024px){.plan{height:max(560px,80vh)}}
+
+/* ---------- more places ---------- */
+.pair{display:grid;gap:40px}
+@media (min-width:768px){.pair{grid-template-columns:1fr 1fr;gap:24px}}
+.pair figure{margin:0}
+.pair h3{font-size:var(--fs-h3);color:var(--green);margin:0 0 2px}
+.pair p{font-size:var(--fs-small);color:var(--mute);margin:0 0 14px}
+
+/* ---------- Leda's art ---------- */
+.artscroll{list-style:none}
+.art{flex:0 0 min(72%,280px);scroll-snap-align:start}
+@media (min-width:768px){.art{flex-basis:calc((100% - 2*14px)/3)}}
+@media (min-width:1200px){.art{flex-basis:calc((100% - 3*14px)/4)}}
+.print{margin:0}
+.frame{background:#2a1d14;padding:9px;border-radius:2px;box-shadow:0 14px 26px -12px rgba(23,35,30,.45),inset 0 0 0 1px #4a3626}
+.mount{aspect-ratio:1/1.414;background:#fff;padding:8%;display:flex;box-shadow:inset 0 0 0 1px #e6e1d4,inset 2px 2px 6px rgba(0,0,0,.1)}
+.mount img{width:100%;height:100%;object-fit:contain}
+.art h3{font-size:1.5rem;color:var(--green);margin:18px 0 2px}
+.art .price{margin:0;color:var(--mute);font-size:var(--fs-small)}
+.buy{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:var(--fs-small)}
+.pay{display:grid;gap:24px;margin:48px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.pay img{width:200px;height:auto;border-radius:var(--r)}
+.pay h3{font-size:var(--fs-h3);color:var(--green);margin:0 0 10px}
+@media (min-width:768px){.pay{grid-template-columns:auto 1fr;gap:40px;align-items:center}.pay img{width:220px}}
+.bulk{margin-top:32px}
+
+/* ---------- how we work ---------- */
+.steps{counter-reset:s;list-style:none;padding:0;margin:32px 0 0;border-bottom:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:600 1.625rem/1 var(--serif);color:var(--green)}
+@media (min-width:1024px){
+ .how{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+ .how .head{grid-column:1/-1}
+ .how video{grid-column:1/8}
+ .how .steps{grid-column:9/13;margin-top:0}
+}
+
+/* ---------- join chapter ---------- */
+#join{padding-top:clamp(64px,9vw,128px)}
+.dark{background:var(--green);color:var(--ivory)}
+.dark .wrap{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
+.dark h2{color:var(--ivory)}
+.dark a{color:var(--gold-pale)}
+.dark a:hover{color:#fff}
+.dark p{color:var(--on-green)}
+.offer{margin-top:40px;padding-top:28px;border-top:1px solid rgba(184,150,90,.55)}
+.offer h3{font-size:var(--fs-h3);color:var(--gold-pale);margin:0 0 10px}
+.offer .big{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:1.35;font-weight:700;color:var(--ivory);margin:0 0 20px}
+.sectors{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:1fr;max-width:640px}
+.sectors li{padding:10px 0;border-top:1px solid rgba(220,228,222,.22);font-size:var(--fs-small)}
+@media (min-width:600px){.sectors{grid-template-columns:1fr 1fr;column-gap:24px}}
+.small{font-size:var(--fs-small);margin:0}
+.dark .small{color:var(--on-green)}
+@media (min-width:1024px){
+ .dark .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+ .dark .grid>.intro{grid-column:1/6}
+ .dark .grid>.offer{grid-column:7/13;margin-top:0}
+}
+
+/* ---------- register form ---------- */
+.formcard{padding-top:clamp(48px,7vw,104px)}
+.formcard h3{font-size:var(--fs-h2);color:var(--green);margin:0 0 .35em}
+.formcard h3:focus{outline:none}
+.formcard h4{font-size:var(--fs-h3);color:var(--green);margin:0 0 10px}
+form{max-width:820px}
+@media (min-width:1024px){
+ .formcard{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+ .formcard>.head{grid-column:1/5;position:sticky;top:calc(var(--bar) + 32px)}
+ .formcard>.body{grid-column:5/13}
+ .formcard h3{font-size:clamp(2.125rem,1.4rem + 1.6vw,2.75rem)}
+ .fgrid{margin-top:0}
+}
+.fgrid{display:grid;grid-template-columns:1fr;gap:20px 24px;margin:28px 0 40px}
+@media (min-width:768px){.fgrid{grid-template-columns:1fr 1fr}}
+.f{display:block}.f.full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.f label,.f .lab{display:block;font-weight:700;font-size:1rem;margin-bottom:6px;padding:0}
+.f .opt{font-weight:400;color:var(--mute)}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:1.0625rem;min-height:48px;padding:10px 12px;border:1.5px solid var(--edge);border-radius:var(--r);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230F3D2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:44px}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:3px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.f textarea{min-height:120px;resize:vertical}
+.f [aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.err{display:block;color:var(--err);font-size:var(--fs-small);font-weight:700;margin-top:6px}
+.err:empty{display:none}
+#errsum:not(:empty){padding:12px 14px;border:2px solid var(--err);border-radius:var(--r);background:#fff;margin:20px 0 0}
+.radios{display:grid;gap:8px}
+@media (min-width:600px){.radios{display:flex;flex-wrap:wrap;gap:10px}}
+.radios label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid var(--edge);border-radius:var(--r);background:#fff;font-weight:400;margin:0;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.radios input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--green);-webkit-appearance:auto;appearance:auto}
+.cal{margin:0 0 36px;padding-top:32px;border-top:1px solid var(--line)}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 18px}
+#wk-label{order:-1;flex:1 1 100%;font-weight:700}
+@media (min-width:768px){#wk-label{order:0;flex:1 1 auto;text-align:center}}
+.calbar button,.copy{display:inline-flex;align-items:center;gap:6px;font:700 1rem var(--sans);min-height:44px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.calbar button:hover:not(:disabled),.copy:hover{background:var(--green);color:#fff}
+.calbar button:disabled{opacity:.4;cursor:default}
+.sub{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:var(--r);border:0;background:var(--green);color:var(--ivory);font:700 1.0625rem var(--sans);cursor:pointer}
+.sub:hover{background:var(--green-2)}
+@media (max-width:479px){.sub{width:100%}}
+.weekgrid{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:600px){.weekgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.weekgrid{grid-template-columns:repeat(4,1fr)}}
+.day h5{margin:0 0 10px;font:700 1rem/1.3 var(--sans);color:var(--ink)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{font:inherit;font-size:1rem;min-height:48px;padding:0 8px;border:1.5px solid var(--edge);border-radius:var(--r);background:#fff;color:var(--ink);cursor:pointer}
+.slot:hover{border-color:var(--green);color:var(--green)}
+.slot[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.sel{font-weight:700;margin:20px 0 10px;min-height:1.6em}
+#confirm{margin-top:32px;padding:24px;border-top:2px solid var(--green);background:var(--paper-2);border-radius:0 0 var(--r) var(--r);max-width:820px}
+#confirm[hidden]{display:none}
+#confirm h3{font-size:var(--fs-h3);margin-bottom:16px}
+#confirm .btn{margin-bottom:8px}
+#msg{width:100%;min-height:260px;font:.9375rem/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--ink);background:#fff;margin:6px 0 12px}
+.contact{list-style:none;padding:0;margin:56px 0 0;display:grid;gap:4px 48px}
+@media (min-width:768px){.contact{grid-template-columns:auto auto;justify-content:start}}
+.contact li{display:grid}
+.contact .k{font-size:var(--fs-small);color:var(--mute)}
+.contact a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.125rem}
+
+/* ---------- footer ---------- */
+footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--mute)}
+footer .wrap{padding-top:40px;padding-bottom:max(48px,calc(env(safe-area-inset-bottom) + 24px))}
+footer .motto{font:600 clamp(1.75rem,1.4rem + 1.4vw,2.5rem)/1.1 var(--serif);color:var(--green);margin:0 0 20px;max-width:24ch}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="places.ie by Autism &amp; Me, back to top"><b>places.ie</b><span>by Autism &amp; Me</span></a>
+  <div class="bar-end">
+  <a class="bar-cta" href="#join">Become a founding venue</a>
+  <nav aria-label="Sections">
+   <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu">
+    <svg class="i m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="i x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    Menu
+   </button>
+   <ul class="menu" id="site-menu">
+    <li><a href="#see">See it in action</a></li>
+    <li><a href="#guide">Try the route guide</a></li>
+    <li><a href="#walk">Walk the floor plan</a></li>
+    <li><a href="#more">More places</a></li>
+    <li><a href="#art">Leda's art</a></li>
+    <li><a href="#how">How we work with you</a></li>
+    <li class="go"><a href="#join">Become a founding venue</a></li>
+   </ul>
+  </nav>
+  </div>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<div class="hero" id="top">
+ <div class="wrap grid">
+  <h1>Preview before you visit.</h1>
+  <p class="promise">See a place before you go, then let your phone guide you on the day: from the door to reception, your seat and your appointment.</p>
+ </div>
+ <p class="offerbar" role="note"><span class="wrap"><span><b>Founding offer:</b> 25% off for the first venue in each sector to register.</span> <a href="#join">See the offer</a></span></p>
+</div>
+
+<section class="wrap" id="iam" aria-labelledby="h-iam">
+ <h2 id="h-iam">I am a&hellip;</h2>
+ <p class="lede" id="iam-help">Pick the closest match and the preview below changes to suit you. Swipe, use the arrows, or press the left and right arrow keys.</p>
+ <div class="pick">
+  <button class="arrow" type="button" id="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="scroller" id="scroller" role="group" aria-labelledby="h-iam" aria-describedby="iam-help" tabindex="-1"></div>
+  <button class="arrow" type="button" id="next" aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+ <div id="preview" hidden aria-labelledby="h-prev"></div>
+ <p class="vh" id="live" role="status" aria-live="polite"></p>
+</section>
+
+<section class="wrap sec split" id="see" aria-labelledby="h-see">
+ <div class="head">
+  <h2 id="h-see">See it in action</h2>
+  <p class="lede">90 seconds. A sample GP practice, seen through Blue Cat's eyes: the quiet seat, hands-free steps and the help card.</p>
+ </div>
+ <div class="body">
+  <video controls playsinline preload="metadata" poster="demo-poster.jpg" aria-label="places.ie route guide at a sample GP practice, 90 seconds">
+   <source src="demo.mp4" type="video/mp4">
+   Your browser cannot play this film. <a href="demo.mp4">Open the film directly</a>.
+  </video>
+  <p class="cap">Captions are part of the picture, so they show on every screen. Press play when you are ready; nothing starts by itself.</p>
+ </div>
+</section>
+
+<section class="wrap sec" id="guide" aria-labelledby="h-guide">
+ <div class="tryit">
+  <div class="guide-copy">
+   <h2 id="h-guide">Try the route guide</h2>
+   <p class="lede">This is the guide a visitor carries on the day. Tap through it just as they would.</p>
+   <ul class="ticks">
+    <li>Three sample places to try: a GP practice, a library and a shared office.</li>
+    <li>Go through Blue Cat's eyes, or just see the rooms.</li>
+    <li>Hands-free, so the guide can speak each step.</li>
+    <li>Wait in your car, or ask for a host to meet you.</li>
+    <li>An "I'd like some help" card to show staff, without having to explain.</li>
+   </ul>
+   <a class="btn alt" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a>
+  </div>
+  <div class="phone">
+   <iframe src="guide/index.html" title="places.ie route guide, interactive sample on a phone-sized screen" loading="lazy"></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="wrap sec" id="walk" aria-labelledby="h-walk">
+ <div class="split">
+  <div class="head">
+   <h2 id="h-walk">Walk the floor plan</h2>
+  </div>
+  <div class="body">
+   <p class="lede">Scroll and a venue's floor plan turns into a 3D walk-through, so a visitor can learn the route before they arrive. This is a sample, and the dimensions are estimated.</p>
+   <a class="btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a>
+  </div>
+ </div>
+ <iframe class="plan" src="walkthrough/index.html" title="Sample floor plan turning into a 3D walk-through, scroll to explore" loading="lazy"></iframe>
+</section>
+
+<section class="wrap sec split rev" id="more" aria-labelledby="h-more">
+ <div class="head">
+  <h2 id="h-more">More places</h2>
+  <p class="lede">The same guide works for any building people visit.</p>
+ </div>
+ <div class="body pair">
+  <figure>
+   <h3>A library</h3>
+   <p>90 seconds.</p>
+   <video controls playsinline preload="metadata" poster="library-poster.jpg" aria-label="places.ie route guide at a sample library, 90 seconds"><source src="library.mp4" type="video/mp4"></video>
+  </figure>
+  <figure>
+   <h3>A shared office</h3>
+   <p>90 seconds.</p>
+   <video controls playsinline preload="metadata" poster="office-poster.jpg" aria-label="places.ie route guide at a sample shared office, 90 seconds"><source src="office.mp4" type="video/mp4"></video>
+  </figure>
+ </div>
+</section>
+
+<section class="wrap sec" id="art" aria-labelledby="h-art">
+ <h2 id="h-art">Leda's art for your space</h2>
+ <p class="lede">Original artwork by Leda, our Autist in Residence. Bright, joyful pieces for waiting rooms, receptions and quiet spaces.</p>
+ <div class="pick">
+  <button class="arrow" type="button" id="art-prev" aria-label="Previous print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <ul class="scroller artscroll" id="art-scroll" role="region" aria-label="Leda's framed prints, scroll sideways" tabindex="0">
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/01-blue-cat.jpg" width="534" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Blue Cat"></div></div></figure>
+    <h3>Blue Cat</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/02-little-cow.jpg" width="800" height="759" loading="lazy" decoding="async" alt="Leda's drawing: Little Cow"></div></div></figure>
+    <h3>Little Cow</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/03-orange-kitten.jpg" width="582" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Orange Kitten"></div></div></figure>
+    <h3>Orange Kitten</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/04-orange-unicorn-cat.jpg" width="684" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Orange Unicorn Cat"></div></div></figure>
+    <h3>Orange Unicorn Cat</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/05-pink-character.jpg" width="727" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Pink Friend"></div></div></figure>
+    <h3>Pink Friend</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/06-rabbit-among-leaves.jpg" width="737" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Rabbit Among the Leaves"></div></div></figure>
+    <h3>Rabbit Among the Leaves</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/07-red-haired-character.jpg" width="571" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Red-Haired Girl"></div></div></figure>
+    <h3>Red-Haired Girl</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+   <li class="art">
+    <figure class="print"><div class="frame"><div class="mount"><img src="art/08-turquoise-cat-in-box.jpg" width="687" height="800" loading="lazy" decoding="async" alt="Leda's drawing: Turquoise Cat in a Box"></div></div></figure>
+    <h3>Turquoise Cat in a Box</h3>
+    <p class="price">A4 framed print &middot; &euro;30</p>
+    <a class="buy" href="https://www.autismandme.ie/shop" target="_blank" rel="noopener">Buy at autismandme.ie/shop<span class="vh"> (opens in a new tab)</span></a>
+   </li>
+  </ul>
+  <button class="arrow" type="button" id="art-next" aria-label="Next print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+ <div class="pay">
+  <img src="art/revolut-qr.jpg" width="720" height="853" loading="lazy" decoding="async" alt="Revolut QR code for @thomast7zj">
+  <div>
+   <h3>Pay by Revolut</h3>
+   <p>Scan with your phone camera, or send to Revolut @thomast7zj. Please add the print name(s) in the payment note and email your delivery address to <a href="mailto:contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com">contactautismandme@gmail.com</a>.</p>
+   <a class="btn" href="https://revolut.me/thomast7zj" target="_blank" rel="noopener">Pay with Revolut<span class="vh"> (opens in a new tab)</span></a>
+  </div>
+ </div>
+ <p class="bulk">Larger orders for offices, clinics and other spaces: bulk discounts apply &mdash; with Leda's approval 😏. Email <a href="mailto:contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com">contactautismandme@gmail.com</a> with how many prints and which designs.</p>
+</section>
+
+<section class="wrap sec how" id="how" aria-labelledby="h-how">
+ <div class="head">
+  <h2 id="h-how">How we work with you</h2>
+  <p class="lede">Two minutes, seven steps. We do the heavy lifting and your team stays in control of what is shown.</p>
+ </div>
+ <video controls playsinline preload="metadata" poster="how-poster.jpg" aria-label="How places.ie works with a venue, 2 minutes"><source src="how-we-work.mp4" type="video/mp4"></video>
+ <ol class="steps">
+  <li>We invite you to take part</li>
+  <li>We meet</li>
+  <li>We spend a day with you</li>
+  <li>You get a report</li>
+  <li>We build your guide</li>
+  <li>We publish</li>
+  <li>One month later, we come back</li>
+ </ol>
+</section>
+
+<section id="join" aria-labelledby="h-join">
+ <div class="dark">
+  <div class="wrap grid">
+   <div class="intro">
+    <h2 id="h-join">Become a founding venue</h2>
+    <p>We are inviting our first venues to shape places.ie with us: GP practices, libraries, theatres, council offices and shared office buildings. If people visit your building, we would love to talk.</p>
+   </div>
+   <div class="offer">
+    <h3>Founding offer</h3>
+    <p class="big">Founding offer: 25% off for the first venue in each sector to register.</p>
+    <ul class="sectors" aria-label="Sectors">
+     <li>GP practices &amp; clinics</li><li>Libraries</li><li>Theatres &amp; arts venues</li><li>Councils &amp; public bodies</li><li>Shared office buildings</li><li>Other public spaces</li>
+    </ul>
+    <p>Every space is different, so price is set by the size and layout of your space. Everything is discussed and agreed together before any work begins.</p>
+    <p class="small">The offer applies to the first venue in each sector to register and go ahead; we'll confirm by email.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="wrap formcard" id="register">
+  <div class="head">
+   <h3 id="h-reg" tabindex="-1">Register your interest</h3>
+   <p>Tell us a little about you and your space. This opens a ready-written email for you to send; nothing is sent until you press send in your email app.</p>
+  </div>
+  <div class="body">
+  <form id="reg" novalidate aria-labelledby="h-reg">
+   <p id="errsum" class="err" role="alert" tabindex="-1"></p>
+   <div class="fgrid">
+    <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+    <div class="f"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization" required aria-describedby="e-org"><span class="err" id="e-org"></span></div>
+    <div class="f"><label for="f-sector">Sector</label><select id="f-sector" name="sector" required aria-describedby="e-sector">
+      <option value="">Choose a sector</option><option>GP practices &amp; clinics</option><option>Libraries</option><option>Theatres &amp; arts venues</option><option>Councils &amp; public bodies</option><option>Shared office buildings</option><option>Other public spaces</option></select><span class="err" id="e-sector"></span></div>
+    <div class="f"><label for="f-role">Role <span class="opt">(optional)</span></label><input id="f-role" name="role" autocomplete="organization-title"></div>
+    <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+    <div class="f"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+    <div class="f full"><label for="f-town">Town / county</label><input id="f-town" name="town" autocomplete="address-level2" required aria-describedby="e-town"><span class="err" id="e-town"></span></div>
+    <div class="f full"><label for="f-space">Tell us about your space <span class="opt">(optional)</span></label><textarea id="f-space" name="space" maxlength="1200"></textarea></div>
+    <fieldset class="f full"><legend class="lab">Preferred contact <span class="opt">(optional)</span></legend>
+     <div class="radios">
+      <label><input type="radio" name="contact" value="Call"> Call</label>
+      <label><input type="radio" name="contact" value="Video call"> Video call</label>
+      <label><input type="radio" name="contact" value="Meet in person"> Meet in person</label>
+     </div></fieldset>
+   </div>
+
+   <div class="cal" id="calendar" aria-labelledby="h-cal">
+    <h4 id="h-cal">Schedule a meeting or call</h4>
+    <p><b>Choose an evening slot.</b> Our days are spent on site with venues, so meetings and calls are in the evening. All times are Irish time and each slot is 30 minutes. Choosing a slot is optional.</p>
+    <div class="calbar">
+     <button type="button" id="wk-prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Previous week</button>
+     <span id="wk-label" aria-live="polite"></span>
+     <button type="button" id="wk-next">Next week<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div id="weekgrid" class="weekgrid"></div>
+    <p class="sel" id="slot-sel" aria-live="polite">No slot chosen yet.</p>
+    <button type="button" class="copy" id="slot-clear" hidden>Clear my slot</button>
+   </div>
+   <button class="sub" type="submit">Prepare my request</button>
+  </form>
+
+  <div id="confirm" hidden aria-labelledby="h-conf">
+   <h3 id="h-conf" tabindex="-1">Request ready to send. We'll confirm your slot by email.</h3>
+   <p><a class="btn" id="mailopen" href="#">Open in my email app</a></p>
+   <label for="msg" class="lab" style="font-weight:700">Your message</label>
+   <textarea id="msg" readonly rows="14"></textarea>
+   <p><button type="button" class="copy" id="copybtn">Copy message</button> <span id="copystat" role="status" aria-live="polite"></span></p>
+   <p>If your email app didn't open, please copy this message and send it to <b>contactautismandme@gmail.com</b>, <b>info@hillyfieldproductions.com</b> and <b>elainewalsh78@gmail.com</b>.</p>
+  </div>
+
+  <ul class="contact">
+   <li><span class="k">Email</span><a href="mailto:contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com">contactautismandme@gmail.com</a></li>
+   <li><span class="k">Website</span><a href="https://www.autismandme.ie" target="_blank" rel="noopener">www.autismandme.ie</a></li>
+  </ul>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="motto">Change the environment, not the person.</p>
+  <p>All places, films and photos shown are samples for demonstration (Adobe Stock photos; made-up places).</p>
+  <p>Blue Cat &copy; Autism &amp; Me. places.ie is by Autism &amp; Me, Waterford, Ireland.</p>
+ </div>
+</footer>
+
+<script>
+/* header menu (disclosure) */
+(function(){
+var b=document.getElementById('menu-btn'),m=document.getElementById('site-menu');
+function set(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('open',o)}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(b.getAttribute('aria-expanded')==='true'&&!e.target.closest('.bar'))set(false)});
+})();
+</script>
+
+<script>
+(function(){
+var A=[
+ {k:'visitor',h:'visitor',l:'Visitor',d:"I'd like to know what to expect before I go.",m:['guide','gp'],cta:'guide',t:"You can see where you are going, step by step, before you leave home. On the day, your phone guides you from the door to reception and your seat, at your own pace."},
+ {k:'carer',h:'carer',l:'Parent or carer',d:'I want to prepare someone for a visit.',m:['guide','gp'],cta:'guide',t:"Look at the rooms together beforehand, or switch on Blue Cat mode to walk through the visit in Blue Cat's eyes. A first visit then feels familiar, and the help card is there if a moment gets hard."},
+ {k:'gp',h:'gp',l:'GP practice or clinic',d:'I want calmer arrivals and fewer questions at the desk.',m:['gp','how'],cta:'join',sec:'GP practices & clinics',t:"When people know the route, the waiting room and what happens next, arrivals are calmer and the desk fields fewer questions. We design the guide with your team, and you stay in control of what is shown."},
+ {k:'library',h:'library',l:'Library',d:'I want everyone to feel welcome.',m:['library','how'],cta:'join',sec:'Libraries',t:"A guide that shows the door, the quiet seats and where to ask for help lets every visitor feel at home from the first minute. We build it with your staff in a day, then come back to see how it is working."},
+ {k:'theatre',h:'theatre',l:'Theatre or arts venue',d:'I want audiences to arrive relaxed.',m:['walk','how'],cta:'join',sec:'Theatres & arts venues',t:"Seeing the foyer, the route to the seat and the exits ahead of time helps audiences arrive relaxed and enjoy the show. The floor plan below is a GP practice sample, to show the idea. A theatre sample is coming next."},
+ {k:'council',h:'council',l:'Council or public body',d:'I want accessible services everyone can use.',m:['how','walk'],cta:'join',sec:'Councils & public bodies',t:"Public services work best when the environment does the explaining. A clear preview of each office and a guided route on the day make your service easier for everyone to use. See how we work, and walk a sample floor plan."},
+ {k:'office',h:'office',l:'Shared office building',d:'I want visitors to find their meeting easily.',m:['office','how'],cta:'join',sec:'Shared office buildings',t:"Visitors can see the entrance, the lift and the way to the meeting room before they arrive, and a host can meet them if they ask. Fewer missed turns, a calmer start to every meeting."}
+];
+var V={gp:['A GP practice','demo','demo-poster.jpg','90 seconds'],library:['A library','library','library-poster.jpg','90 seconds'],office:['A shared office','office','office-poster.jpg','90 seconds'],how:['How we work with you','how-we-work','how-poster.jpg','2 minutes']};
+var sc=document.getElementById('scroller'),pv=document.getElementById('preview'),live=document.getElementById('live'),cur=null;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+A.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='card';b.id='c-'+a.k;b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+esc(a.l)+'</b><span>'+esc(a.d)+'</span>';b.addEventListener('click',function(){pick(a.k,true)});sc.appendChild(b)});
+function cards(){return [].slice.call(sc.children)}
+function show(b){b.scrollIntoView({behavior:rm?'auto':'smooth',inline:'center',block:'nearest'})}
+var last=-1;sc.addEventListener('focusin',function(e){var j=cards().indexOf(e.target);if(j>=0)last=j});
+function step(d){var c=cards(),i=c.indexOf(document.activeElement);if(i<0&&last>=0)i=last;if(i<0){i=cards().findIndex(function(x){var r=x.getBoundingClientRect(),s=sc.getBoundingClientRect();return r.left>=s.left-2});if(i<0)i=0;else i-=d}var n=Math.max(0,Math.min(c.length-1,i+d));c[n].focus({preventScroll:true});show(c[n])}
+document.getElementById('prev').onclick=function(){step(-1)};
+document.getElementById('next').onclick=function(){step(1)};
+pv.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('[data-join]');if(l){e.preventDefault();window.joinTo&&window.joinTo(l.getAttribute('data-sector')||'')}});
+sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+function media(m){
+ if(m==='guide')return '<div><h4>The route guide</h4><div class="phone"><iframe src="guide/index.html" title="places.ie route guide, interactive sample" loading="lazy"></iframe></div></div>';
+ if(m==='walk')return '<div class="full"><h4>Walk the floor plan (sample, estimated dimensions)</h4><a class="btn alt" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a><iframe class="plan" src="walkthrough/index.html" title="Sample floor plan turning into a 3D walk-through, scroll to explore" loading="lazy"></iframe></div>';
+ var v=V[m];return '<div><h4>'+v[0]+'</h4><video controls playsinline preload="none" poster="'+v[2]+'" aria-label="'+v[0]+', '+v[3]+'"><source src="'+v[1]+'.mp4" type="video/mp4"></video></div>';
+}
+function pick(k,user){
+ var a=A.filter(function(x){return x.k===k})[0];if(!a)return;
+ cur=k;
+ cards().forEach(function(b){b.setAttribute('aria-pressed',String(b.id==='c-'+k))});
+ var sec=a.sec?' data-sector="'+esc(a.sec)+'"':'';
+ var cta=a.cta==='guide'?'<div class="btns"><a class="btn" href="guide/index.html" target="_blank" rel="noopener">Open the route guide full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="#register" data-join>Become a founding venue</a></div>':'<p class="offerline">Founding offer: 25% off for the first venue in each sector to register.</p><p>Brighten your space with Leda\'s art: <a href="#art">see below</a>.</p><div class="btns"><a class="btn" href="#register" data-join'+sec+'>Become a founding venue</a> <a class="btn alt" href="#guide">Try the route guide</a></div>';
+ pv.innerHTML='<h3 id="h-prev">Your preview: '+esc(a.l)+'</h3><p class="pmsg">'+esc(a.t)+'</p><div class="pmedia">'+a.m.map(media).join('')+'</div><div>'+cta+'</div>';
+ pv.hidden=false;pv.setAttribute('aria-labelledby','h-prev');
+ live.textContent='Showing the preview for '+a.l+'.';
+ if(user){try{localStorage.setItem('placesie-audience',k)}catch(e){}
+  if(history.replaceState)try{history.replaceState(null,'','#'+a.h)}catch(e){}}
+ if(!rm||true){var c=document.getElementById('c-'+k);if(c)show(c)}
+}
+function fromHash(){var h=location.hash.replace('#','');return A.some(function(x){return x.h===h})?h:null}
+var h=fromHash(),s=null;try{s=localStorage.getItem('placesie-audience')}catch(e){}
+if(h)pick(h,false);else if(s&&A.some(function(x){return x.k===s}))pick(s,false);
+addEventListener('hashchange',function(){var h=fromHash();if(h&&h!==cur)pick(h,false)});
+})();
+</script>
+
+<script>
+(function(){
+/* ---- EDIT HERE: meeting slots (Irish time) ---- */
+var CONFIG={
+ slots:['18:30','19:00','19:30','20:00'], /* 24-hour start times, each slot is 30 minutes */
+ days:[1,2,3,4],                          /* 1=Mon ... 4=Thu */
+ weeksAhead:3,
+ tz:'Europe/Dublin',
+ email:'contactautismandme@gmail.com,info@hillyfieldproductions.com,elainewalsh78@gmail.com'
+};
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:CONFIG.tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+function wall(ms){var o={};fmt.formatToParts(new Date(ms)).forEach(function(p){if(p.type!=='literal')o[p.type]=+p.value});return o}
+function wallUTC(ms){var w=wall(ms);return Date.UTC(w.year,w.month-1,w.day,w.hour,w.minute)}
+function instant(y,m,d,h,mi){var g=Date.UTC(y,m,d,h,mi),o=wallUTC(g)-g;return g-(wallUTC(g-o)-(g-o))}
+function t12(t){var p=t.split(':'),h=+p[0],m=p[1];return (h%12||12)+':'+m+' '+(h<12?'am':'pm')}
+function build(){
+ var now=Date.now(),w=wall(now),base=Date.UTC(w.year,w.month-1,w.day),weeks={},keys=[];
+ for(var i=0;i<7*CONFIG.weeksAhead;i++){
+  var ms=base+i*864e5,dt=new Date(ms),dow=dt.getUTCDay();
+  if(CONFIG.days.indexOf(dow)<0)continue;
+  var y=dt.getUTCFullYear(),m=dt.getUTCMonth(),d=dt.getUTCDate(),sl=[];
+  CONFIG.slots.forEach(function(t){var p=t.split(':');if(instant(y,m,d,+p[0],+p[1])>now)sl.push(t)});
+  if(!sl.length)continue;
+  var mon=ms-((dow+6)%7)*864e5;
+  if(!weeks[mon]){weeks[mon]={mon:mon,days:[]};keys.push(mon)}
+  weeks[mon].days.push({label:DN[dow]+' '+d+' '+MN[m],iso:y+'-'+(m+1)+'-'+d,slots:sl});
+ }
+ return keys.sort().map(function(k){return weeks[k]});
+}
+var W=build(),wi=0,sel=null;
+var grid=document.getElementById('weekgrid'),lab=document.getElementById('wk-label'),selEl=document.getElementById('slot-sel'),clr=document.getElementById('slot-clear'),pv_=document.getElementById('wk-prev'),nx=document.getElementById('wk-next');
+function showSel(){
+ var b=grid.querySelectorAll('.slot');[].forEach.call(b,function(x){x.setAttribute('aria-pressed',String(!!sel&&x.getAttribute('data-k')===sel.k))});
+ selEl.textContent=sel?'Selected: '+sel.text+' (Irish time)':'No slot chosen yet.';
+ clr.hidden=!sel;
+}
+function render(){
+ grid.innerHTML='';
+ if(!W.length){grid.textContent='No evening slots are left in the next three weeks. Please email us and we will find a time.';lab.textContent='';pv_.disabled=nx.disabled=true;return}
+ var wk=W[wi],d0=new Date(wk.mon);
+ lab.textContent='Week '+(wi+1)+' of '+W.length+': from Monday '+d0.getUTCDate()+' '+MN[d0.getUTCMonth()];
+ wk.days.forEach(function(day){
+  var c=document.createElement('div');c.className='day';c.setAttribute('role','group');c.setAttribute('aria-label',day.label);
+  c.innerHTML='<h5>'+day.label+'</h5><div class="slots"></div>';
+  day.slots.forEach(function(t){
+   var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t12(t);
+   var k=day.iso+' '+t,text=day.label+', '+t12(t);
+   b.setAttribute('data-k',k);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',text+', Irish time');
+   b.addEventListener('click',function(){sel=(sel&&sel.k===k)?null:{k:k,text:text};showSel()});
+   c.lastChild.appendChild(b)});
+  grid.appendChild(c)});
+ pv_.disabled=wi===0;nx.disabled=wi===W.length-1;showSel();
+}
+pv_.onclick=function(){if(wi>0){wi--;render()}};
+nx.onclick=function(){if(wi<W.length-1){wi++;render()}};
+clr.onclick=function(){sel=null;showSel()};
+render();
+
+/* ---- form ---- */
+var F=document.getElementById('reg'),R=['name','org','sector','email','town'],MSG={name:'Please enter your name.',org:'Please enter your organisation.',sector:'Please choose a sector.',email:'Please enter a valid email address, like name@example.ie.',town:'Please enter your town or county.'};
+function el(n){return document.getElementById('f-'+n)}
+function bad(n,on){var e=el(n),m=document.getElementById('e-'+n);e.setAttribute('aria-invalid',on?'true':'false');m.textContent=on?MSG[n]:''}
+function ok(n){var v=el(n).value.trim();return n==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):!!v}
+R.forEach(function(n){el(n).addEventListener('input',function(){if(el(n).getAttribute('aria-invalid')==='true'&&ok(n))bad(n,false)})});
+var cf=document.getElementById('confirm'),msg=document.getElementById('msg'),cs=document.getElementById('copystat');
+F.addEventListener('submit',function(e){
+ e.preventDefault();
+ var first=null,n=0;
+ R.forEach(function(k){var g=ok(k);bad(k,!g);if(!g){n++;if(!first)first=k}});
+ var sm=document.getElementById('errsum');
+ if(n){sm.textContent=n===1?'One thing to fix before we can prepare your request.':n+' things to fix before we can prepare your request.';el(first).focus();return}
+ sm.textContent='';
+ var v=function(k){return el(k).value.trim()},c=F.querySelector('input[name=contact]:checked');
+ var sub='places.ie founding venue enquiry: '+v('org')+' ('+v('sector')+')';
+ var L=['Hello,','','I would like to register my interest in becoming a founding venue with places.ie.','',
+  'Name: '+v('name'),'Organisation: '+v('org'),'Sector: '+v('sector'),'Role: '+(v('role')||'-'),'Email: '+v('email'),'Phone: '+(v('phone')||'-'),'Town / county: '+v('town'),
+  'Preferred contact: '+(c?c.value:'-'),
+  'Preferred meeting slot: '+(sel?sel.text+' (Irish time)':'None chosen yet'),'',
+  'About our space:',v('space')||'-','','I understand the slot is a request and will be confirmed by email.','','Thank you,',v('name')];
+ var body=L.join('\n'),href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+ msg.value='To: '+CONFIG.email+'\nSubject: '+sub+'\n\n'+body;
+ document.getElementById('mailopen').setAttribute('href',href);
+ cs.textContent='';cf.hidden=false;
+ document.getElementById('h-conf').focus();
+ cf.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ try{window.location.href=href}catch(x){}
+});
+document.getElementById('copybtn').addEventListener('click',function(){
+ var done=function(){cs.textContent='Copied.'},fail=function(){msg.focus();msg.select();cs.textContent="Couldn't copy automatically. The message is selected: please select and copy it (Ctrl+C or Cmd+C)."};
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg.value).then(done,function(){legacy()})}else legacy();
+ }catch(x){legacy()}
+ function legacy(){try{msg.focus();msg.select();if(document.execCommand('copy'))done();else fail()}catch(y){fail()}}
+});
+/* ---- from the "I am a..." panel ---- */
+window.joinTo=function(sector){
+ if(sector){var s=el('sector');for(var i=0;i<s.options.length;i++)if(s.options[i].text===sector){s.selectedIndex=i;bad('sector',false)}}
+ var t=document.getElementById('h-reg');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ setTimeout(function(){el('name').focus({preventScroll:true})},400);
+};
+})();
+</script>
+
+<script>
+(function(){
+var sc=document.getElementById('art-scroll'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function by(d){var c=sc.querySelector('.art'),w=c?c.getBoundingClientRect().width+14:280;sc.scrollBy({left:d*w,behavior:rm?'auto':'smooth'})}
+document.getElementById('art-prev').onclick=function(){by(-1)};
+document.getElementById('art-next').onclick=function(){by(1)};
+sc.addEventListener('keydown',function(e){if(e.target!==sc)return;if(e.key==='ArrowRight'){e.preventDefault();by(1)}else if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+})();
+</script>
+</body>
+</html>
