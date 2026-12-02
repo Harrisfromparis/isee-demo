@@ -322,32 +322,51 @@ def overpass_run(query):
     raise last
 
 
+DIRECTORY = os.path.join(os.path.dirname(ROOT), "seat-finder", "data")
+DIR_LABELS = {
+    "health": "Health and therapy", "education": "Schools and education", "worship": "Places of worship",
+    "libraries": "Libraries", "arts": "Theatres, cinemas and arts", "cafes": "Cafes",
+    "food": "Restaurants, pubs and takeaways", "public": "Public services", "stay": "Hotels and places to stay",
+    "leisure": "Sport and leisure", "shops": "Shops", "offices": "Offices and business services",
+    "trades": "Trades and industry",
+}
+
+
 def collect_01(ctx):
-    per_cat, labels = {}, {}
-    errors = []
-    for key, label, sel in OSM_CATEGORIES:
-        labels[key] = label
-        try:
-            per_cat[key] = parse_overpass(overpass_run(overpass_query(sel)), key)
-            ctx.log("  %s: %d" % (key, len(per_cat[key])))
-        except Exception as e:  # noqa
-            errors.append(key)
-            ctx.log("  %s failed: %s" % (key, e))
-        time.sleep(20)  # be polite to Overpass
+    """Reuse the places directory the repo already builds weekly from the
+    Geofabrik OpenStreetMap extract (seat-finder/data/<county>/<category>.json).
+    No Overpass calls: the whole-island queries were far too slow."""
+    if not os.path.isdir(DIRECTORY):
+        raise RuntimeError("The places directory (seat-finder/data) was not found in the repo.")
+    per_cat = {}
+    for county in sorted(os.listdir(DIRECTORY)):
+        cdir = os.path.join(DIRECTORY, county)
+        if not os.path.isdir(cdir):
+            continue
+        for fn in sorted(os.listdir(cdir)):
+            if not fn.endswith(".json"):
+                continue
+            key = fn[:-5]
+            with open(os.path.join(cdir, fn), encoding="utf-8") as fh:
+                d = json.load(fh)
+            cname = d.get("county") or county.replace("-", " ").title()
+            for pl in d.get("places", []):
+                lat, lon = fnum(pl.get("lat")), fnum(pl.get("lon"))
+                if lat is None or lon is None or not pl.get("n"):
+                    continue
+                per_cat.setdefault(key, []).append(point(lon, lat, {
+                    "name": pl.get("n"), "category": key, "type": pl.get("t") or None,
+                    "address": pl.get("a") or None, "eircode": pl.get("e") or None,
+                    "county": cname, "website": pl.get("w") or None, "phone": pl.get("p") or None,
+                }))
     if not per_cat:
-        raise RuntimeError("Overpass did not answer for any category.")
+        raise RuntimeError("The places directory is empty.")
+    files = {"%s-%s.geojson" % (ctx.fname, k): (v, k) for k, v in per_cat.items()}
+    cats = [{"key": k, "label": DIR_LABELS.get(k, k.title()), "count": len(v)} for k, v in sorted(per_cat.items())]
     total = sum(len(v) for v in per_cat.values())
-    all_feats = [f for v in per_cat.values() for f in v]
-    probe = len(json.dumps(fc(all_feats), separators=(",", ":")).encode("utf-8"))
-    files = {}
-    if probe <= MAX_FILE_BYTES:
-        files["%s.geojson" % ctx.fname] = (all_feats, None)
-    else:
-        for key, feats in per_cat.items():
-            files["%s-%s.geojson" % (ctx.fname, key)] = (feats, key)
-    cats = [{"key": k, "label": labels[k], "count": len(v)} for k, v in per_cat.items()]
-    note = "Named places only." + (" Categories that failed this run and kept old data: %s." % ", ".join(errors) if errors else "")
-    return {"files": files, "categories": cats, "count": total, "note": note}
+    return {"files": files, "categories": cats, "count": total,
+            "note": "Republic of Ireland's 26 counties, from the places.ie directory built weekly from OpenStreetMap. "
+                    "Northern Ireland places come from layer 2."}
 
 
 # --------------------------------------------------------------------------
@@ -879,8 +898,8 @@ def S(n, name, slug, group, kind, desc, url, lic, fn, run, min_zoom=None, live=F
 
 
 SOURCES = [
-    S(1, "OpenStreetMap Ireland", "openstreetmap-ireland", "Directory", "points", "GPs, pharmacies, hospitals, banks, schools and more across the island.",
-      "https://overpass-api.de/api/interpreter", OSM_LIC, collect_01, "static"),
+    S(1, "OpenStreetMap Ireland", "openstreetmap-ireland", "Directory", "points", "70,000 named places in all 26 counties: health, schools, public services, shops and more.",
+      "https://download.geofabrik.de/europe/ireland-and-northern-ireland.html", OSM_LIC, collect_01, "static"),
     S(2, "OpenDataNI", "opendatani", "Directory", "points", "Northern Ireland GP practices, libraries, leisure centres and schools.",
       "https://www.opendatani.gov.uk/", "Open Government Licence v3.0 (OGL) - check each dataset", collect_02, "static"),
     S(3, "data.gov.ie schools", "schools-data-gov-ie", "Directory", "points", "Primary and post-primary schools from the Department of Education.",
