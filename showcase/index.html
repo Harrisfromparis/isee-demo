@@ -454,14 +454,14 @@ footer p{margin:0 0 6px}
 <section class="wrap sec" id="walk" aria-labelledby="h-walk">
  <div class="split">
   <div class="head">
-   <h2 id="h-walk">Walk the floor plan</h2>
+   <h2 id="h-walk">Look around before you arrive</h2>
   </div>
   <div class="body">
-   <p class="lede">Scroll and a venue's floor plan turns into a 3D walk-through, so a visitor can learn the route before they arrive. This is a sample, and the dimensions are estimated.</p>
-   <div class="btns"><a class="btn" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="rooms360/index.html">Look around a room in 360</a></div>
+   <p class="lede">A 360 degree photo tour, so a visitor can learn the route before they arrive. Drag or swipe to look around, and use the thumbnails to move between spaces.</p>
+   <div class="btns"><a class="btn" href="https://kuula.co/share/collection/7d8lc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a> <a class="btn alt" href="rooms360/index.html">Look around a room in 360</a></div>
   </div>
  </div>
- <iframe class="plan" src="walkthrough/index.html" title="Sample floor plan turning into a 3D walk-through, scroll to explore" loading="lazy"></iframe>
+ <iframe class="plan" src="https://kuula.co/share/collection/7d8lc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" title="360 degree photo tour, drag or swipe to look around" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen loading="lazy"></iframe>
 </section>
 
 <section class="wrap sec split rev" id="more" aria-labelledby="h-more">
@@ -695,7 +695,7 @@ pv.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest
 sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 function media(m){
  if(m==='guide')return '<div><h4>The route guide</h4><div class="phone"><iframe src="guide/index.html" title="places.ie route guide, interactive sample" loading="lazy"></iframe></div></div>';
- if(m==='walk')return '<div class="full"><h4>Walk the floor plan (sample, estimated dimensions)</h4><a class="btn alt" href="walkthrough/index.html" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a><iframe class="plan" src="walkthrough/index.html" title="Sample floor plan turning into a 3D walk-through, scroll to explore" loading="lazy"></iframe></div>';
+ if(m==='walk')return '<div class="full"><h4>360 degree photo tour</h4><a class="btn alt" href="https://kuula.co/share/collection/7d8lc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" target="_blank" rel="noopener">Open full screen<span class="vh"> (opens in a new tab)</span></a><iframe class="plan" src="https://kuula.co/share/collection/7d8lc?logo=1&amp;info=1&amp;fs=1&amp;vr=0&amp;zoom=1&amp;sd=1&amp;thumbs=1" title="360 degree photo tour, drag or swipe to look around" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
  var v=V[m];return '<div><h4>'+v[0]+'</h4><video controls playsinline preload="none" poster="'+v[2]+'" aria-label="'+v[0]+', '+v[3]+'"><source src="'+v[1]+'.mp4" type="video/mp4"></video></div>';
 }
 function pick(k,user){
